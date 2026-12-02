@@ -314,6 +314,7 @@ const INFORMATIONAL: ReadonlySet<CountName> = new Set([
   "clientFailedAttempts",
   "clientSignalsKeptOnDevice",
   "clientUnexpectedRefusals",
+  "rejectionsLostToARestart",
   "replyTimeouts",
 ]);
 
