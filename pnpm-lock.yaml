@@ -304,8 +304,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/shuffle
       '@xstate/effect':
-        specifier: 1.0.0-beta.3
-        version: 1.0.0-beta.3(@oxlint/plugins@1.96.0)(effect@4.1.7)(xstate@6.0.0-beta.5)
+        specifier: 1.0.0-beta.4
+        version: 1.0.0-beta.4(@oxlint/plugins@1.96.0)(effect@4.1.7)(xstate@6.0.0-beta.8)
       effect:
         specifier: 4.1.7
         version: 4.1.7
@@ -316,8 +316,8 @@ importers:
         specifier: 1.66.5
         version: 1.66.5
       xstate:
-        specifier: 6.0.0-beta.5
-        version: 6.0.0-beta.5
+        specifier: 6.0.0-beta.8
+        version: 6.0.0-beta.8
     devDependencies:
       '@effect/platform-node':
         specifier: 4.1.7
@@ -369,14 +369,14 @@ importers:
         specifier: workspace:*
         version: link:../protocol
       '@xstate/effect':
-        specifier: 1.0.0-beta.3
-        version: 1.0.0-beta.3(@oxlint/plugins@1.96.0)(effect@4.1.7)(xstate@6.0.0-beta.5)
+        specifier: 1.0.0-beta.4
+        version: 1.0.0-beta.4(@oxlint/plugins@1.96.0)(effect@4.1.7)(xstate@6.0.0-beta.8)
       effect:
         specifier: 4.1.7
         version: 4.1.7
       xstate:
-        specifier: 6.0.0-beta.5
-        version: 6.0.0-beta.5
+        specifier: 6.0.0-beta.8
+        version: 6.0.0-beta.8
     devDependencies:
       '@effect/vitest':
         specifier: 4.1.7
@@ -1811,12 +1811,12 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@xstate/effect@1.0.0-beta.3':
-    resolution: {integrity: sha512-7ajF2zFjNPZHKL8x9CrwIfzhLt8D0aIKNea9LwTieXZrtbcbydixXxSrEJkYXrHNQ3W6t5dQCTFn5tcm1x2wzg==}
+  '@xstate/effect@1.0.0-beta.4':
+    resolution: {integrity: sha512-Y64BFEx0plDI02shUcgs6pfFnKhmOFp8iNjtbrDSEkJt0aAZbnVCByUNwE2VKoCmWuIoKn6GKzaSjKd+79HK2Q==}
     peerDependencies:
       '@oxlint/plugins': ^1.76.0
       effect: ^4.0.0
-      xstate: ^6.0.0-beta.4
+      xstate: ^6.0.0-beta.6
     peerDependenciesMeta:
       '@oxlint/plugins':
         optional: true
@@ -2671,8 +2671,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  xstate@6.0.0-beta.5:
-    resolution: {integrity: sha512-5dlaEjWa9UPaa5UH6W3nvCVR7UIIkSCJpY9ug/BxLkLBGGA3mWbAr8ebEYCuGvd+yUCwFc3FL9zbSqfgKhiBrg==}
+  xstate@6.0.0-beta.8:
+    resolution: {integrity: sha512-uYBP4iJIe9kwvRRMgAbdXeItaFEucJcnStBg2afj6Q25qdf4NwsnuIPRGn1Xz7fsvuQa2i4/YhHxHlpSywmGxw==}
     hasBin: true
 
   y18n@5.0.8:
@@ -3537,10 +3537,10 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@xstate/effect@1.0.0-beta.3(@oxlint/plugins@1.96.0)(effect@4.1.7)(xstate@6.0.0-beta.5)':
+  '@xstate/effect@1.0.0-beta.4(@oxlint/plugins@1.96.0)(effect@4.1.7)(xstate@6.0.0-beta.8)':
     dependencies:
       effect: 4.1.7
-      xstate: 6.0.0-beta.5
+      xstate: 6.0.0-beta.8
     optionalDependencies:
       '@oxlint/plugins': 1.96.0
 
@@ -4331,7 +4331,7 @@ snapshots:
 
   ws@8.23.1: {}
 
-  xstate@6.0.0-beta.5: {}
+  xstate@6.0.0-beta.8: {}
 
   y18n@5.0.8: {}
 
