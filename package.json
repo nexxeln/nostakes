@@ -35,7 +35,7 @@
     "verify:status": "node apps/room-server/scripts/verify-status.ts"
   },
   "devDependencies": {
-    "@effect/tsgo": "0.74.1",
+    "@effect/tsgo": "0.74.4",
     "@foldkit/oxlint-plugin": "0.15.4",
     "@oxlint/plugins": "1.96.0",
     "@types/node": "24.19.4",
