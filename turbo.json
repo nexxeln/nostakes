@@ -43,9 +43,14 @@
       "cache": false,
       "outputs": []
     },
+    "//#check:paths": {
+      "cache": false,
+      "outputs": []
+    },
     "check": {
       "dependsOn": [
         "//#lockfile:check",
+        "//#check:paths",
         "typecheck",
         "//#lint",
         "//#typecheck-scripts"
