@@ -8,7 +8,7 @@ nostakes is a web app where groups of friends play poker online, at most 9 playe
 
 Workspace `package.json` files declare the pinned stack. Keep every dependency exact. Record drift instead of migrating silently.
 
-- pnpm workspaces and Turborepo `2.11.13`: `packages/*`, `tools/fence`, and `apps/*`
+- pnpm workspaces and Turborepo `2.11.14`: `packages/*`, `tools/fence`, and `apps/*`
 - Foldkit `0.170.0` and `@foldkit/vite-plugin` `0.29.0` for `apps/web`, the last pins rat-stack held before it moved to Effect UI, and Vite `8.4.1` (Rolldown 1.3.4); rat-stack pins 8.4.0. `apps/web` declares Foldkit's peer `@effect/platform-browser` `4.1.7` itself, at the Effect pin. `playwright-core` `1.65.2` drives its end-to-end check, and `@effect/platform-node` `4.1.7` starts the servers that check needs.
 - Node `>=24.22.1`, with `.nvmrc` on `24.24.0`, the security release that fixes four high-severity issues in http2, TLS, and crypto, and pnpm `12.28.0`. Do not install with npm or Bun. `pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`, so a pin younger than 24 hours fails the install; wait it out, and never add a `minimumReleaseAgeExclude` entry.
 - Effect `4.1.7` and `@effect/vitest` `4.1.7`. Every package resolves the same Effect runtime.
