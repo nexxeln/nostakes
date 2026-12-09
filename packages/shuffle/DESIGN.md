@@ -299,8 +299,8 @@ Removed with B: "drop or alter a player's value", "grind over subsets of player 
 
 ## 8. Dependencies
 
-- `@noble/hashes` `2.4.0` (latest, published 2026-08-27; MIT; no dependencies) behind `sha256` and `hmacSha256`. Audited by Cure53 at 1.0.0 (January 2022); the authors report AI-assisted self-audits since April 2026. The in-repo SHA-256 and its `oxlint-disable no-bitwise` directive are gone; `pnpm debt` is back to main's count.
-- `@noble/curves` `2.4.0` (latest, published 2026-08-27; MIT; its only dependency is `@noble/hashes` 2.4.0, exact) for the BLS check. Audited by Trail of Bits at 2.3.0 (August 2026, whole library) and by Cure53 at 1.6.0 (September 2024, bls12-381 in scope).
+- `@noble/hashes` `2.5.0` (published 2026-12-06; MIT; no dependencies) behind `sha256` and `hmacSha256`. 2.5.0 unrolls the hash loops with generated code; `test/sha256.test.ts` checks it against WebCrypto. Audited by Cure53 at 1.0.0 (January 2022); the authors report AI-assisted self-audits since April 2026. The in-repo SHA-256 and its `oxlint-disable no-bitwise` directive are gone; `pnpm debt` is back to main's count.
+- `@noble/curves` `2.5.0` (published 2026-12-07; MIT; its only dependency is `@noble/hashes` 2.5.0, exact) for the BLS check, which uses only `shortSignatures` verification, none of the aggregation whose behaviour 2.5.0 changed. Audited by Trail of Bits at 2.3.0 (August 2026, whole library) and by Cure53 at 1.6.0 (September 2024, bls12-381 in scope).
 - Both approved by the owner.
 
 ## 9. Constructions and where they come from

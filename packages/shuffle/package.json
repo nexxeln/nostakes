@@ -25,8 +25,8 @@
     "verify": "node scripts/sha256-against-web-crypto.ts && node scripts/order-uniformity.ts && vitest run --config vitest.verify.config.ts"
   },
   "dependencies": {
-    "@noble/curves": "2.4.0",
-    "@noble/hashes": "2.4.0",
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
     "effect": "4.1.7"
   },
   "devDependencies": {
