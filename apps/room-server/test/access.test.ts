@@ -841,7 +841,7 @@ type ToyClosing = typeof codec.server.cases.Closing.Type;
 const UNDER_ONE_SOCKET = FRAME_ALLOWANCE.burst - 1;
 
 test(
-  "15. writes on demand: a member's rejected commands write no storage while their socket is open and stay final for their ids on every socket and after a reconnect, and a player's commands and frames are metered across all their sockets",
+  "15. writes on demand: a member's rejected commands write no storage while their socket keeps them, are stored once a newer rejection pushes them out, and stay final for their ids on every socket and after a reconnect, and a player's commands and frames are metered across all their sockets",
   Effect.gen(function* writesOnDemand() {
     const base = yield* baseUrl;
 
@@ -862,7 +862,8 @@ test(
     const { code } = anaPass;
     const ana = yield* joinAs(base, anaPass, "ana laptop");
     const before = yield* inspect(base, code);
-    const tries = COMMAND_ALLOWANCE.burst - 4;
+    const tries = REJECTIONS_KEPT_PER_SOCKET;
+    const pushedOut = COMMAND_ALLOWANCE.burst - 5 - tries;
     const early: ToyServerMessage[] = [];
 
     for (let index = 0; index < tries; index += 1) {
@@ -876,6 +877,19 @@ test(
     }
 
     const afterRejections = yield* inspect(base, code);
+    const later: ToyServerMessage[] = [];
+
+    for (let index = tries; index < pushedOut + tries; index += 1) {
+      yield* ana.client.send(command(`early ${index}`, Commands.Act.make({})));
+      later.push(
+        yield* ana.client.next(
+          `reply early ${index}`,
+          replyTo(`early ${index}`)
+        )
+      );
+    }
+
+    const afterPushingOut = yield* inspect(base, code);
     const phone = yield* joinAs(base, anaPass, "ana phone");
 
     yield* phone.client.send(
@@ -884,13 +898,20 @@ test(
 
     const turn = yield* phone.client.next("reply turn", replyTo("turn"));
 
+    yield* phone.client.send(command("early 0", Commands.Act.make({})));
+
+    const pushedOutReply = yield* phone.client.next(
+      "the rejection pushed out of the laptop's window",
+      replyTo("early 0")
+    );
+
     yield* phone.client.send(
-      command(`early ${tries - 1}`, Commands.Act.make({}))
+      command(`early ${tries + pushedOut - 1}`, Commands.Act.make({}))
     );
 
     const fromLaptop = yield* phone.client.next(
       "the laptop's rejection",
-      replyTo(`early ${tries - 1}`)
+      replyTo(`early ${tries + pushedOut - 1}`)
     );
 
     yield* ana.client.disconnect;
@@ -899,23 +920,23 @@ test(
       Effect.repeat({
         schedule: Schedule.spaced("50 millis"),
         times: 40,
-        until: (inspection) => inspection.replies > before.replies + 1,
+        until: (inspection) => inspection.replies > afterPushingOut.replies + 1,
       })
     );
 
     const again = yield* joinAs(base, anaPass, "ana laptop again");
 
     yield* again.client.send(
-      command(`early ${tries - 2}`, Commands.Act.make({}))
+      command(`early ${tries + pushedOut - 2}`, Commands.Act.make({}))
     );
 
     const fromStorage = yield* again.client.next(
       "the stored rejection",
-      replyTo(`early ${tries - 2}`)
+      replyTo(`early ${tries + pushedOut - 2}`)
     );
 
     expect(
-      early.every(
+      [...early, ...later].every(
         (reply) =>
           codec.server.guards.Reply(reply) &&
           codec.reply.guards.Rejected(reply.result)
@@ -927,9 +948,11 @@ test(
       codec.server.guards.Reply(turn) &&
         codec.reply.guards.Accepted(turn.result)
     ).toBe(true);
-    expect(fromLaptop).toStrictEqual(early.at(-1));
-    expect(fromStorage).toStrictEqual(early.at(-2));
-    expect(kept.replies).toBe(before.replies + 1 + REJECTIONS_KEPT_PER_SOCKET);
+    expect(pushedOutReply).toStrictEqual(early.at(0));
+    expect(afterPushingOut.replies).toBe(before.replies + pushedOut);
+    expect(fromLaptop).toStrictEqual(later.at(-1));
+    expect(fromStorage).toStrictEqual(later.at(-2));
+    expect(kept.replies).toBe(before.replies + 1 + tries + pushedOut);
 
     const benSockets = yield* pipe(
       Array.from({ length: SOCKETS_PER_PLAYER }, (_, index) => index),

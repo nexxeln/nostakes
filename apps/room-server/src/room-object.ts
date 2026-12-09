@@ -432,12 +432,21 @@ export const roomObject = <T extends RoomTypes, Tally>(
               Option.filter(AttachmentSchema.guards.Live)
             )
           )) {
+            const rejected = keptWith(live.rejected, added);
+
+            const pushedOut = [...live.rejected, added].filter(
+              ({ id }) => !rejected.some((kept) => kept.id === id)
+            );
+
+            for (const room of Option.toArray(host)) {
+              if (pushedOut.length > 0) {
+                room.keepReplies(live.player, pushedOut);
+              }
+            }
+
             attachTo(
               socket,
-              AttachmentSchema.cases.Live.make({
-                ...live,
-                rejected: keptWith(live.rejected, added),
-              })
+              AttachmentSchema.cases.Live.make({ ...live, rejected })
             );
           }
         };
