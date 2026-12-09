@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@alchemy.run/test": "2.0.0-beta.87",
-    "@cloudflare/workers-types": "5.20261129.1",
+    "@cloudflare/workers-types": "5.20261207.1",
     "@effect/platform-node": "4.1.7",
     "@effect/vitest": "4.1.7",
     "@nostakes/client": "workspace:*",
