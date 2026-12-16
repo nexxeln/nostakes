@@ -283,8 +283,8 @@ importers:
         specifier: 4.1.7
         version: 4.1.7(effect@4.1.7)
       '@mediabunny/aac-encoder':
-        specifier: 1.66.5
-        version: 1.66.5(mediabunny@1.66.5)
+        specifier: 1.66.7
+        version: 1.66.7(mediabunny@1.66.7)
       '@nostakes/avatar':
         specifier: workspace:*
         version: link:../../packages/avatar
@@ -313,8 +313,8 @@ importers:
         specifier: 0.170.0
         version: 0.170.0(@effect/platform-browser@4.1.7(effect@4.1.7))(effect@4.1.7)
       mediabunny:
-        specifier: 1.66.5
-        version: 1.66.5
+        specifier: 1.66.7
+        version: 1.66.7
       xstate:
         specifier: 6.0.0-beta.11
         version: 6.0.0-beta.11
@@ -1009,8 +1009,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@mediabunny/aac-encoder@1.66.5':
-    resolution: {integrity: sha512-yXzNzlaYFVvhssuh4c6jMq0fbTMPiWTg5+6/Q1FkJ2H9ds7yXqM2597vFKb0YJh2jsQhTRFdpJp5L28Gxd3bHg==}
+  '@mediabunny/aac-encoder@1.66.7':
+    resolution: {integrity: sha512-hVhW2qgwUR8CVLjUtoPdog0okfWyHYF8gdsznb8aufaG8aw5Hv84b1ew0k/LO0tL8v0Z7mutm2sF9oLt+fehhw==}
     peerDependencies:
       mediabunny: ^1.0.0
 
@@ -2241,8 +2241,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  mediabunny@1.66.5:
-    resolution: {integrity: sha512-g2H+TdA0cKszM4ZKae9JszxWKLUpmte1Je/F9TY5Et0uO9a6k82V7HGrI3X9RT6ILFOK3Vi2nB9SjifWn5yyPw==}
+  mediabunny@1.66.7:
+    resolution: {integrity: sha512-5/3j+YXAq0/SfF8jkaCNC9GMoukCGe/hPZxlzGYDubp275Tn3SE8OqfvcESXc5eWCEMBISYz8rSDXCUzfjEJiA==}
 
   merge2@1.4.1:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
@@ -3115,9 +3115,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@mediabunny/aac-encoder@1.66.5(mediabunny@1.66.5)':
+  '@mediabunny/aac-encoder@1.66.7(mediabunny@1.66.7)':
     dependencies:
-      mediabunny: 1.66.5
+      mediabunny: 1.66.7
 
   '@noble/curves@2.5.0':
     dependencies:
@@ -3888,7 +3888,7 @@ snapshots:
       '@babel/types': 7.29.11
       source-map-js: 1.2.2
 
-  mediabunny@1.66.5:
+  mediabunny@1.66.7:
     dependencies:
       '@types/dom-mediacapture-transform': 0.1.12
       '@types/dom-webcodecs': 0.1.13
