@@ -40,7 +40,7 @@
     "@oxlint/plugins": "1.98.0",
     "@types/node": "24.19.4",
     "@yielded/effect-tsrs": "0.2.3",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
