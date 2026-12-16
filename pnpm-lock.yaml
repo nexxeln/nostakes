@@ -305,7 +305,7 @@ importers:
         version: link:../../packages/shuffle
       '@xstate/effect':
         specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5(@oxlint/plugins@1.98.0)(effect@4.1.7)(xstate@6.0.0-beta.11)
+        version: 1.0.0-beta.5(@oxlint/plugins@1.98.0)(effect@4.1.7)(xstate@6.0.0-beta.12)
       effect:
         specifier: 4.1.7
         version: 4.1.7
@@ -316,8 +316,8 @@ importers:
         specifier: 1.66.7
         version: 1.66.7
       xstate:
-        specifier: 6.0.0-beta.11
-        version: 6.0.0-beta.11
+        specifier: 6.0.0-beta.12
+        version: 6.0.0-beta.12
     devDependencies:
       '@effect/platform-node':
         specifier: 4.1.7
@@ -370,13 +370,13 @@ importers:
         version: link:../protocol
       '@xstate/effect':
         specifier: 1.0.0-beta.5
-        version: 1.0.0-beta.5(@oxlint/plugins@1.98.0)(effect@4.1.7)(xstate@6.0.0-beta.11)
+        version: 1.0.0-beta.5(@oxlint/plugins@1.98.0)(effect@4.1.7)(xstate@6.0.0-beta.12)
       effect:
         specifier: 4.1.7
         version: 4.1.7
       xstate:
-        specifier: 6.0.0-beta.11
-        version: 6.0.0-beta.11
+        specifier: 6.0.0-beta.12
+        version: 6.0.0-beta.12
     devDependencies:
       '@effect/vitest':
         specifier: 4.1.7
@@ -2671,8 +2671,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  xstate@6.0.0-beta.11:
-    resolution: {integrity: sha512-85Mq846vE7lLB62PNwt8IMtz7GNueDbMoslBrzk4eTA/J8iFeCBeIDbEE4MIfiwIhGtv/sMlaLGsQ2uHIdV/1g==}
+  xstate@6.0.0-beta.12:
+    resolution: {integrity: sha512-ivs4Ke/Fs5bGKrSumv1xkWj9RY83sMehvDYKl6DsperkGuT0o5mqiu9PK4vaKBYThdEeqLWQbTW1zWVJnCwxNg==}
     hasBin: true
 
   y18n@5.0.8:
@@ -3537,10 +3537,10 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@xstate/effect@1.0.0-beta.5(@oxlint/plugins@1.98.0)(effect@4.1.7)(xstate@6.0.0-beta.11)':
+  '@xstate/effect@1.0.0-beta.5(@oxlint/plugins@1.98.0)(effect@4.1.7)(xstate@6.0.0-beta.12)':
     dependencies:
       effect: 4.1.7
-      xstate: 6.0.0-beta.11
+      xstate: 6.0.0-beta.12
     optionalDependencies:
       '@oxlint/plugins': 1.98.0
 
@@ -4331,7 +4331,7 @@ snapshots:
 
   ws@8.23.2: {}
 
-  xstate@6.0.0-beta.11: {}
+  xstate@6.0.0-beta.12: {}
 
   y18n@5.0.8: {}
 
